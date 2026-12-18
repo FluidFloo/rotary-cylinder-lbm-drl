@@ -1,0 +1,63 @@
+\documentclass[10pt,border=14pt,varwidth=26in]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{caption}
+
+\definecolor{hlrow}{gray}{0.90}
+
+\captionsetup[table]{
+  labelfont=bf,
+  textfont=normalfont,
+  labelsep=period,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=5pt
+}
+
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\renewcommand{\arraystretch}{1.32}
+\newcommand{\hdrstrut}{\rule[-0.65ex]{0pt}{2.65ex}}
+
+\begin{document}
+\setcounter{table}{2}%
+\begin{threeparttable}
+\captionsetup{type=table}
+\caption{Quantitative validation of the D2Q9-BGK diffuse-interface LBM solver against published free-stream benchmarks.}
+\begin{tabular}{l c r r r r l r r c c}
+\toprule
+ & & & \multicolumn{3}{c}{\hdrstrut Drag coefficient, $\overline{C_D}$} & \multicolumn{3}{c}{\hdrstrut Lift metric, $\overline{C_L}$ or $C_{L,\mathrm{rms}}$} & \multicolumn{2}{c}{\hdrstrut Strouhal number, $St$} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-11}
+\hdrstrut Benchmark reference & $Re$ & $\alpha$ & Ref. & LBM & $\delta$ (\%) & Ref. & LBM & $\delta$ (\%) & Ref. & LBM \\
+\midrule
+Badr et al.\ (1989), Tables 3--4 & $20$ & $0.1$ & $1.990$ & $2.074$ & $+4.2$ & $\overline{C_L} = 0.276$ & $0.251$ & $-9.1$$^{\mathrm{a}}$ & Steady & Steady \\
+Badr et al.\ (1989), unsteady limit & $20$ & $0.2$ & $2.040$ & $2.070$ & $+1.5$ & $\overline{C_L} = 0.531$ & $0.502$ & $-5.5$$^{\mathrm{a}}$ & Steady & Steady \\
+Badr et al.\ (1989), unsteady limit & $20$ & $0.4$ & $2.020$ & $2.051$ & $+1.5$ & $\overline{C_L} = 1.080$ & $1.005$ & $-6.9$$^{\mathrm{a}}$ & Steady & Steady \\
+Badr et al.\ (1989), unsteady limit & $20$ & $0.5$ & $2.020$ & $2.038$ & $+0.9$ & $\overline{C_L} = 1.340$ & $1.257$ & $-6.2$$^{\mathrm{a}}$ & Steady & Steady \\
+Badr et al.\ (1989) [$N_D = 36$] & $20$ & $1.0$ & $1.91\text{--}2.00$ & $1.933$ & $-1.1$ & $\overline{C_L} = 2.74\text{--}2.79$ & $2.585$ & $-6.5$$^{\mathrm{a}}$ & Steady & Steady \\
+Badr et al.\ (1989) [Richardson $N_D \to \infty$] & $20$ & $1.0$ & $1.91\text{--}2.00$ & $1.944$ & $-0.5$ & $\overline{C_L} = 2.74\text{--}2.79$ & $2.689$ & $-2.7$ & Steady & Steady \\
+\midrule
+Badr et al.\ (1989); Kang et al.\ (1999) & $60$ & $0.0$ & $1.390$ & $1.419$ & $+2.1$ & $\overline{C_L} = 0.000$ & $0.001$ & --- & $0.136\text{--}0.140$ & $0.1395$ \\
+Kang, Choi \& Lee (1999) & $60$ & $1.0$ & $\approx 1.180$ & $1.222$ & $+3.6$ & $\overline{C_L} \approx 2.380$ & $2.386$ & $+0.2$ & $\approx 0.137$ & $0.1420$ \\
+\midrule
+\rowcolor{hlrow} Qu et al.\ (2013); Williamson (1996)$^{\dagger}$ [$N_D = 36$] & $100$ & $0.0$ & $1.33\text{--}1.35$ & $1.360$ & $+1.5$ & $C_{L,\mathrm{rms}} = 0.230$ & $0.241$ & $+4.8$ & $0.165$ ($0.171^{\mathrm{b}}$) & $0.1712$ \\
+\rowcolor{hlrow} Kang, Choi \& Lee (1999)$^{\dagger}$ [$U_0 = 0.050$] & $100$ & $1.0$ & $1.098$ & $1.171$ & $+6.6$ & $\overline{C_L} = 2.483$ & $2.428$ & $-2.2$ & $0.165$ ($0.171^{\mathrm{b}}$) & $0.1698$ \\
+\midrule
+Qu et al.\ (2013); Kang et al.\ (1999) & $160$ & $0.0$ & $\approx 1.330$ & $1.365$ & $+2.6$ & $\overline{C_L} = 0.000$ & $0.000$ & --- & $\approx 0.187$ & $0.1917$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \rule{0pt}{2.4ex}Unless bracketed otherwise, LBM results correspond to domain $\mathrm{D3}$ ($40D \times 30D$, blockage $D/L_y = 3.33\%$), $N_D = 24$, and $U_0 = 0.075$. For range references, $\delta$ is evaluated against the range midpoint.
+\item $^{\dagger}$Highlighted rows represent the primary $Re = 100$ uncontrolled and rotating benchmarks governing the closed-loop rotary flow-control problem.
+\item $^{\mathrm{a}}$First-order $\mathcal{O}(1/N_D)$ diffuse-interface discretization offset on finite grids ($\chi = 0.5\Delta x$), which converges monotonically under grid refinement toward $-2.7\%$ under first-order ($p = 1$) Richardson extrapolation ($N_D \to \infty$).
+\item $^{\mathrm{b}}$Unconfined Strouhal number adjusted for $3.33\%$ lateral domain blockage: $St_{\mathrm{unconf}} / (1 - D/L_y) = 0.165 / (1 - 0.0333) = 0.1707$.
+\end{tablenotes}
+\end{threeparttable}
+\end{document}

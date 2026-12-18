@@ -1,0 +1,84 @@
+\documentclass[10pt,border=14pt,varwidth=26in]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{caption}
+
+\definecolor{hlrow}{gray}{0.90}
+
+\captionsetup[table]{
+  labelfont=bf,
+  textfont=normalfont,
+  labelsep=period,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=5pt
+}
+
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\renewcommand{\arraystretch}{1.32}
+\newcommand{\hdrstrut}{\rule[-0.65ex]{0pt}{2.65ex}}
+
+\begin{document}
+\setcounter{table}{0}%
+\renewcommand{\thetable}{1a}%
+\begin{threeparttable}
+\captionsetup{type=table}
+\caption{Computational domain independence study for a steadily rotating circular cylinder at $\alpha = -\Omega R / U_\infty = 1.0$ ($N_D = D/\Delta x = 20$, $U_0 = 0.075$, $Ma_\infty = U_0/c_s = 0.1299$).}
+\begin{tabular}{l c c r c r r r r r r r}
+\toprule
+ & & & & & \multicolumn{2}{c}{\hdrstrut $Re = 20$ (steady)} & \multicolumn{5}{c}{\hdrstrut $Re = 100$ (periodic vortex shedding)} \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-12}
+\hdrstrut Domain & $L_x \times L_y$ & $x_c / D$ & $D/L_y$ (\%) & $N_x \times N_y$ & $\overline{C_D}$ & $\overline{C_L}$ & $\overline{C_D}$ & $\delta\overline{C_D}$ (\%) & $\overline{C_L}$ & $\delta\overline{C_L}$ (\%) & $St$ \\
+\midrule
+$\mathrm{D1}$ (initial) & $20D \times 10D$ & $7$ & $10.00$ & $401 \times 201$ & $2.1539$ & $2.6339$ & $1.2767$ & $+9.76$ & $2.4346$ & $+3.34$ & $0.1801$ \\
+$\mathrm{D2}$ & $30D \times 20D$ & $10$ & $5.00$ & $601 \times 401$ & $1.9655$ & $2.5297$ & $1.1881$ & $+2.14$ & $2.3748$ & $+0.81$ & $0.1738$ \\
+\rowcolor{hlrow} \textbf{D3}$^{\dagger}$ \textbf{(selected)} & $40D \times 30D$ & $12$ & $3.33$ & $801 \times 601$ & $1.9202$ & $2.5018$ & $1.1612$ & $-0.17$ & $2.3547$ & $-0.05$ & $0.1717$ \\
+$\mathrm{D4}$ (reference) & $50D \times 40D$ & $15$ & $2.50$ & $1001 \times 801$ & $1.8950$ & $2.4815$ & $1.1632$ & --- & $2.3558$ & --- & $0.1705$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \rule{0pt}{2.4ex}$\delta\overline{C_D}$ and $\delta\overline{C_L}$ denote relative percentage differences with respect to the largest domain $\mathrm{D4}$ ($50D \times 40D$).
+\item $^{\dagger}$Highlighted domain $\mathrm{D3}$ ($40D \times 30D$, blockage $D/L_y = 3.33\%$) is selected for all subsequent studies ($|\delta\overline{C_D}| = 0.17\%$, $|\delta\overline{C_L}| = 0.05\%$ at $Re = 100$).
+\end{tablenotes}
+\end{threeparttable}
+
+\par\vspace{18pt}\par
+
+\setcounter{table}{0}%
+\renewcommand{\thetable}{1b}%
+\begin{threeparttable}
+\captionsetup{type=table}
+\caption{Grid convergence ($r = 1.5$) and lattice Mach-number sensitivity on the selected domain $\mathrm{D3}$ ($40D \times 30D$, $x_c / D = 12$).}
+\begin{tabular}{l c c r r r r r r r c}
+\toprule
+\hdrstrut Test series & $N_D$ & $N_x \times N_y$ & $U_0$ & $Ma_\infty$ & $\tau$ & $\overline{C_D}$ & $\overline{C_L}$ & $C_{L,\mathrm{rms}}$ & $\overline{C_M}$ & $St$ \\
+\midrule
+Grid ($Re = 20,\ \alpha = 1.0$) & $16$ & $641 \times 481$ & $0.075$ & $0.1299$ & $0.6800$ & $1.9192$ & $2.4735$ & --- & $0.6598$ & Steady \\
+\rowcolor{hlrow}  & $\mathbf{24}^{\dagger}$ & $961 \times 721$ & $0.075$ & $0.1299$ & $0.7700$ & $1.9267$ & $2.5329$ & --- & $0.6726$ & Steady \\
+ & $36$ & $1441 \times 1081$ & $0.075$ & $0.1299$ & $0.9050$ & $1.9325$ & $2.5851$ & --- & $0.6846$ & Steady \\
+\emph{Richardson extrap.}$^{\mathrm{a}}$ & $\infty$ & --- & $0.075$ & $0.1299$ & --- & $1.9443$ & $2.6894$ & --- & $0.7086$ & Steady \\
+\midrule
+Grid ($Re = 100,\ \alpha = 0.0$) & $16$ & $641 \times 481$ & $0.075$ & $0.1299$ & $0.5360$ & $1.3682$ & $0.0001$ & $0.2309$ & $0.0000$ & $0.1709$ \\
+\rowcolor{hlrow}  & $\mathbf{24}^{\dagger}$ & $961 \times 721$ & $0.075$ & $0.1299$ & $0.5540$ & $1.3639$ & $-0.0003$ & $0.2421$ & $0.0000$ & $0.1715$ \\
+ & $36$ & $1441 \times 1081$ & $0.075$ & $0.1299$ & $0.5810$ & $1.3599$ & $-0.0001$ & $0.2411$ & $0.0000$ & $0.1712$ \\
+\midrule
+Mach ($Re = 100,\ \alpha = 1.0$) & $24$ & $961 \times 721$ & $0.050$ & $0.0866$ & $0.5360$ & $1.1707$ & $2.4278$ & $0.2672$ & $0.1919$ & $0.1698$ \\
+\rowcolor{hlrow}  & $24$ & $961 \times 721$ & $\mathbf{0.075}^{\dagger}$ & $0.1299$ & $0.5540$ & $1.1599$ & $2.3676$ & $0.2504$ & $0.1952$ & $0.1718$ \\
+ & $24$ & $961 \times 721$ & $0.100$ & $0.1732$ & $0.5720$ & $1.1985$ & $2.3314$ & $0.3022$ & $0.2006$ & $0.1722$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \rule{0pt}{2.4ex}$^{\dagger}$Highlighted rows denote the baseline resolution and lattice speed ($N_D = 24$, $U_0 = 0.075$) adopted for the parametric sweep; at $Re = 100,\ \alpha = 0.0$, refining from $N_D = 24$ to $N_D = 36$ alters $\overline{C_D}$ by $0.29\%$, $C_{L,\mathrm{rms}}$ by $0.41\%$, and $St$ by $0.17\%$.
+\item $^{\mathrm{a}}$First-order ($p = 1$) diffuse-interface Richardson extrapolation $f_\infty = f_{36} + (f_{36} - f_{24})/(r - 1)$ with $r = 1.5$ (cf.\ Badr et al.\ 1989: $C_D = 1.91\text{--}2.00$, $C_L = 2.74\text{--}2.79$).
+\end{tablenotes}
+\end{threeparttable}
+\end{document}
